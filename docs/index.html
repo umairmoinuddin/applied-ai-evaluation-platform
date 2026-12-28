@@ -11,7 +11,7 @@
 <label>Report age <output id="ra"></output><input type="range" id="r" min="0" max="60" value="16"></label>
 <label><input type="checkbox" id="dupe"> Duplicate rows detected</label>
 <label><input type="checkbox" id="lost"> Simulate a quality tool timeout</label>
-<button type="button" id="error">Show a model error</button><button type="button" id="normal">Recover</button></form>
+<button type="button" id="error">Show a model error</button><button type="button" id="normal">Load reporting incident</button><button type="button" id="retry">Retry quality check</button></form>
 <article aria-live="polite"><small>02 / DECISION TRACE</small><h2 id="decision"></h2><p id="why"></p><hr>Model proposal <b id="pred"></b><br>Policy decision <b id="rule"></b><p id="trace"></p></article></section>
 <h2>Where the model fails</h2><p id="result"></p>
 <p>The policy treats ages over 15 minutes as stale. A source older than its report needs review. A stale report with duplicates also needs review. The rule generated the training labels, so this measures how well the model approximates a known policy.</p>

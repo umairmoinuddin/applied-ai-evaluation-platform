@@ -20,3 +20,7 @@ jobs:
         run: |
           python review.py
           git diff --exit-code -- review.html
+      - name: Verify browser inference, incident recovery and offline review form
+        run: |
+          node check_browser.cjs
+          node check_panel.cjs

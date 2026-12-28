@@ -2,6 +2,8 @@
 
 import json
 import math
+import random
+from uuid import uuid4
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -9,6 +11,7 @@ from time import perf_counter
 
 
 def measure(workers, rows, call):
+    batch = uuid4().hex
     start = perf_counter()
 
     def worker(item):
@@ -19,8 +22,10 @@ def measure(workers, rows, call):
         except (TimeoutError, ConnectionError):
             result = {"verified": False, "route": "REVIEW", "error": "unavailable"}
         return dict(
-            span=i,
-            parent=f"batch-{workers}",
+            span=uuid4().hex,
+            parent=batch,
+            index=i,
+            metrics=metrics,
             case=case,
             start_ms=round((began - start) * 1000, 2),
             ms=round((perf_counter() - began) * 1000, 2),
@@ -34,6 +39,7 @@ def measure(workers, rows, call):
     good = sum(x["verified"] for x in spans)
     tokens = sum(x.get("tokens", 0) for x in spans)
     return dict(
+        batch=batch,
         workers=workers,
         wall_ms=duration,
         verified=good,
@@ -50,7 +56,7 @@ if __name__ == "__main__":
     sys.path.insert(
         0, str(Path(__file__).resolve().parents[1] / "snowflake-incident-investigator")
     )
-    from investigator import ACTIONS, Investigation, snapshot
+    from investigator import ACTIONS, Investigation, classify, snapshot
     from research_prompt import MODEL, RULES, request
 
     def agent(m):
@@ -78,6 +84,7 @@ if __name__ == "__main__":
         return {
             "route": result["route"],
             "proposal": choice,
+            "expected": classify(m),
             "verified": result["verified"],
             "tools": result["trajectory"],
             "tokens": response["prompt_eval_count"] + response["eval_count"],
@@ -86,7 +93,20 @@ if __name__ == "__main__":
     digest = next(
         x["digest"] for x in request("/api/tags")["models"] if x["name"] == MODEL
     )
-    rows = sorted(snapshot().items()) * 5
+    # Sample distinct incidents, balanced over routes. Exclude the six original fixtures.
+    pool = {k: [] for k in ACTIONS}
+    original = set(snapshot().values())
+    rng = random.Random(113)
+    while min(map(len, pool.values())) < 20:
+        m = (rng.randrange(61), rng.randrange(61), rng.choice([0, 0, 0, 1, 7]))
+        bucket = pool[classify(m)]
+        if m not in original and m not in bucket and len(bucket) < 20:
+            bucket.append(m)
+    rows = [
+        (f"{j:03}", m)
+        for j, m in enumerate(m for group in pool.values() for m in group)
+    ]
+    rng.shuffle(rows)
     agent(rows[0][1])
     print(
         json.dumps(

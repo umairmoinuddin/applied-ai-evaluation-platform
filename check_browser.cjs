@@ -9,3 +9,13 @@ if(errors!==model.errors)throw Error('Prediction count mismatch');`,ctx);
 elements.error.onclick();assert.equal(elements.decision.textContent,'Hold for review');
 elements.normal.onclick();assert.equal(elements.decision.textContent,'Check reporting task');
 elements.lost.checked=true;ctx.draw();assert.equal(elements.pred.textContent,'Skipped');
+for(const [s,r,c] of [[3,55,0],[0,16,0],[7,10,1],[22,10,0]]){
+  ctx.preset(s,r,c);
+  const original=elements.decision.textContent;
+  elements.lost.checked=true;ctx.draw();
+  assert.equal(elements.pred.textContent,'Skipped');
+  elements.retry.onclick();
+  assert.equal(elements.decision.textContent,original);
+  assert.deepEqual([elements.s.value,elements.r.value,+elements.dupe.checked],[s,r,c]);
+  assert.match(elements.trace.textContent,/Retry on same incident/);
+}

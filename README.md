@@ -1,12 +1,12 @@
 # AI Research and Evaluation Framework for Tool-Using Agents
 
-**[Run the neural routing lab in your browser](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/)** · Start with a disagreement, choose Recover, then simulate a tool timeout. The model runs locally without a key.
+**[Run the neural routing lab in your browser](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/)** · Simulate a tool timeout, then retry the same incident. The model runs locally without a key.
 
-**[Live inference and concurrency study](FIELD.md)** · [Browser demo source](docs/index.html) · [120 local Llama requests](live.json)
+**[Live inference and concurrency study](FIELD.md)** · [Browser demo source](docs/index.html) · [400 local Llama requests](expanded.json)
 
 **Can a model score 91% and still miss every upstream incident?** A learned routing policy passed 102 of 112 synthetic investigations. All ten failures involved stale source data. Reweighting rare outcomes recovered those ten cases across three training seeds.
 
-[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](acceleration/run.py) · [Research capabilities](CAPABILITIES.md)
+[Research design and findings](RESEARCH.md) · [112 incident results](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/evidence.json) · [Training runs](research-results.json) · [Experiment code](acceleration/run.py) · [Research capabilities](CAPABILITIES.md)
 
 ## Why a passing regression suite can still block a release
 
