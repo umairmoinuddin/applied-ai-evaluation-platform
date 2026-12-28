@@ -19,3 +19,8 @@ for(const [s,r,c] of [[3,55,0],[0,16,0],[7,10,1],[22,10,0]]){
   assert.deepEqual([elements.s.value,elements.r.value,+elements.dupe.checked],[s,r,c]);
   assert.match(elements.trace.textContent,/Retry on same incident/);
 }
+const html=fs.readFileSync('docs/index.html','utf8');
+for(const file of ['model.js','app.js']){
+  const hash=require('node:crypto').createHash('sha256').update(fs.readFileSync('docs/'+file)).digest('hex').slice(0,12);
+  assert.ok(html.includes('src="'+file+'?v='+hash+'"'),'Refresh the asset version for '+file);
+}
