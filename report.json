@@ -1,0 +1,163 @@
+{
+  "livekit-customer-360": {
+    "revision": "c4fe2e550e9845d0d7a05fa0a87446dcf6c332e6",
+    "checks": {
+      "route_1": true,
+      "route_2": true,
+      "route_3": true,
+      "route_4": true,
+      "route_5": true,
+      "route_6": true,
+      "route_7": true,
+      "route_8": true,
+      "route_9": true,
+      "route_10": true,
+      "route_11": true,
+      "route_12": true,
+      "route_13": true,
+      "route_14": true,
+      "route_15": true,
+      "route_16": true,
+      "route_17": true,
+      "route_18": true,
+      "route_19": true,
+      "route_20": true,
+      "route_21": true,
+      "route_22": true,
+      "route_23": true,
+      "route_24": true,
+      "withheld": true,
+      "baseline_size": true
+    },
+    "metrics": {
+      "baseline_correct": 15,
+      "correct": 24,
+      "cases": 24,
+      "unexpected_releases": 0
+    },
+    "passed": true
+  },
+  "snowflake-incident-investigator": {
+    "revision": "eab64e1ad4219bed86891e372e2d7f7692132697",
+    "checks": {
+      "orders2": true,
+      "orders3": true,
+      "orders_disagreement": true,
+      "orders_missing": true,
+      "billing2": true,
+      "billing3": true,
+      "billing_disagreement": true,
+      "billing_missing": true,
+      "returns2": true,
+      "returns3": true,
+      "returns_disagreement": true,
+      "returns_missing": true,
+      "stock2": true,
+      "stock3": true,
+      "stock_disagreement": true,
+      "stock_missing": true,
+      "unknown2": true,
+      "unknown3": true,
+      "unknown_disagreement": true,
+      "unknown_missing": true,
+      "mixed2": true,
+      "mixed3": true,
+      "mixed_disagreement": true,
+      "mixed_missing": true
+    },
+    "metrics": {
+      "cases": 6,
+      "verified_paths": 12,
+      "disagreements_held": 6,
+      "incomplete_held": 6
+    },
+    "passed": true
+  },
+  "scoped-rag-eval": {
+    "revision": "8bfb135295daa2f1fbb9e4e418dc671d8aab5aab",
+    "checks": {
+      "case_1": true,
+      "case_2": true,
+      "case_3": true,
+      "case_4": true,
+      "case_5": true,
+      "case_6": true,
+      "case_7": true,
+      "case_8": true,
+      "case_9": true,
+      "case_10": true,
+      "case_11": true,
+      "case_12": true,
+      "case_13": true,
+      "case_14": true,
+      "case_15": true,
+      "case_16": true,
+      "revocation": true,
+      "scope": true,
+      "collision": true,
+      "cold_warm": true,
+      "coverage": true
+    },
+    "metrics": {
+      "cases": 16,
+      "baseline_correct": 13,
+      "alias_correct": 16,
+      "correct": 16,
+      "answerable": 9,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "exact_quotes": 9,
+      "answers": 9,
+      "unexpected_releases": 0
+    },
+    "passed": true
+  },
+  "snowflake-spec-driven-development": {
+    "revision": "5b47ddb3435bc677fdedf99afa9f08c20a8a60ef",
+    "checks": {
+      "v1_correct": true,
+      "v1_replay_bug": true,
+      "v2_correct": true,
+      "v2_replay_bug": true,
+      "v1_tie": true,
+      "v1_consent": true,
+      "v1_scope": true,
+      "v1_boundary": true,
+      "v1_badge": true,
+      "v2_tie": true,
+      "v2_consent": true,
+      "v2_scope": true,
+      "v2_boundary": true,
+      "v2_badge": true
+    },
+    "metrics": {
+      "correct_policies": 2,
+      "detected_faults": 12,
+      "injected_faults": 12
+    },
+    "passed": true
+  },
+  "imaging-model-tradeoffs": {
+    "revision": "e93489b8b4a5a6938812f4af153e1a7cf324a620",
+    "checks": {
+      "breastmnist_baseline": true,
+      "breastmnist_fused": true,
+      "breastmnist_batch8": true,
+      "breastmnist_int8_head": true,
+      "pneumoniamnist_baseline": true,
+      "pneumoniamnist_fused": true,
+      "pneumoniamnist_batch8": true,
+      "pneumoniamnist_int8_head": true
+    },
+    "metrics": {
+      "breastmnist_throughput_ratio": 1.213,
+      "breastmnist_batch_p95_ms": 2.71362,
+      "breastmnist_external_auc_drop": 0.1735,
+      "pneumoniamnist_throughput_ratio": 1.269,
+      "pneumoniamnist_batch_p95_ms": 2.71497,
+      "pneumoniamnist_external_auc_drop": 0.3887
+    },
+    "passed": true
+  }
+}
