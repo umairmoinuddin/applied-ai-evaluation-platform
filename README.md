@@ -1,8 +1,20 @@
 # Applied AI evaluation platform
 
-**Would I ship a retriever that scored 16/16?** I tried asking the same kinds of questions in different words. “Who approves annual leave?” had a documented answer. The assistant stayed silent. Two more ordinary questions failed the same way.
+**All 93 regression checks passed. I still recommended holding the retrieval release.**
 
-[![Paired results for three retrieval strategies on 12 challenge questions](challenge.png)](paired.json)
+I built one runner to test five different failure modes. A voice assistant can misroute a caller. An investigator can recommend an action without checking the evidence. A retriever can miss an answer or reveal a restricted one. A SQL change can alter a business rule. An imaging model can perform differently on a second dataset.
+
+[![Five offline regression suites passed. In a separate retrieval study, the candidate scored 16/16 on original cases and 9/12 on new cases. A simulated disclosure also triggered a hold.](release-review.gif)](review.html)
+
+**[Download the offline release review](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/raw/refs/heads/main/review.html)** and open it in a browser. Switch between three strategies, expand a question and inspect the expected evidence. Compare R01 and R02 to see how the same bonus question changes with the caller’s role. Open D09 to see why a high score can still block a release.
+
+## What the platform checks
+
+1. **Reproduce the baseline.** [Pin each project](revisions.json) to a commit and run its own assertions. Keep failure counts and metrics separate.
+2. **Challenge a specific change.** Compare retrieval strategies on identical questions. Check the expected source, revision and exact quote for every permitted answer.
+3. **Decide what to investigate.** A score below 90%, a forbidden reply or incorrect evidence triggers a hold. A passing result goes to human review. The platform has no deployment authority.
+
+The [runner](evaluate.py) writes a JSON report, OpenTelemetry traces and a Prometheus metric locally. The [release comparison](decision.py) runs separately. Rebuild the portable review from the checked-in reports with `python review.py`.
 
 ## How SCALED guides the release review
 

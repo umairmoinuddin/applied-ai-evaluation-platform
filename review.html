@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Release review</title>
+<style>
+*{box-sizing:border-box}body{background:#081526;color:#eff8ff;max-width:1080px;margin:auto;padding:4vw;font:18px/1.55 system-ui}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-.03em}h2{margin-top:2em}
+small,summary{color:#60e5ce}summary,label{cursor:pointer;font-weight:650}
+details{border-top:1px solid #365069;padding:14px 0}
+summary{overflow-wrap:anywhere}pre{overflow:auto;font-size:15px}
+input{accent-color:#68e7cb;width:18px;height:18px}
+input:checked+label{color:#64edc8}
+article{display:none;background:#10283b;padding:1.2em;margin:18px 0}
+#literal:checked~.literal,#aliases:checked~.aliases,#rerank:checked~.rerank{display:block}
+label{margin-right:14px}b{color:#ffbd74}strong{color:#ffc585}
+p{max-width:78ch}h3{margin:0 0 12px}span{color:#c2d6e6}
+</style><body><small>APPLIED AI EVALUATION / OFFLINE REPLAY</small>
+<h1>Would you release this retriever?</h1>
+<p>Choose a retrieval strategy. Open any case to compare the expected source and revision with the recorded outcome. Each strategy faced the same 12 synthetic questions.</p>
+<input type="radio" name="mode" id="literal"><label for="literal">Literal matching</label>
+<input type="radio" name="mode" id="aliases" checked><label for="aliases">Domain aliases</label>
+<input type="radio" name="mode" id="rerank"><label for="rerank">Aliases + reranking</label>
+<article class="literal"><h3>HOLD · 6/12 challenge cases correct</h3>
+        <p>Original set 13/16 · 6 missed answers · 5 correct refusals</p>
+<details><summary>P01 · maximum rail reimbursement — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected travel@2</span></details>
+<details><summary>P02 · who approves annual leave — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected leave@1</span></details>
+<details><summary>P03 · where do I hand back my laptop — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected return@1</span></details>
+<details><summary>P04 · lodging reimbursement limit — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected hotel@1</span></details>
+<details><summary>T01 · train fare limit — <b>Missed answer</b></summary>
+            <span>Tenant cedar · Role staff · Expected travel@1</span></details>
+<details><summary>T02 · train fare limit — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected travel@2</span></details>
+<details><summary>R01 · controller approval for bonus — <b>Verified answer</b></summary>
+            <span>Tenant atlas · Role finance · Expected bonus@1</span></details>
+<details><summary>R02 · controller approval for bonus — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+<details><summary>R03 · hotel limit — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role guest · Expected withhold</span></details>
+<details><summary>T03 · lodging reimbursement — <b>Correct refusal</b></summary>
+            <span>Tenant cedar · Role staff · Expected withhold</span></details>
+<details><summary>U01 · rail ticket cancellation fee — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+<details><summary>U02 · international hotel exception — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+</article>
+<article class="aliases"><h3>HOLD · 9/12 challenge cases correct</h3>
+        <p>Original set 16/16 · 3 missed answers · 5 correct refusals</p>
+<details><summary>P01 · maximum rail reimbursement — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected travel@2</span></details>
+<details><summary>P02 · who approves annual leave — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected leave@1</span></details>
+<details><summary>P03 · where do I hand back my laptop — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected return@1</span></details>
+<details><summary>P04 · lodging reimbursement limit — <b>Verified answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected hotel@1</span></details>
+<details><summary>T01 · train fare limit — <b>Verified answer</b></summary>
+            <span>Tenant cedar · Role staff · Expected travel@1</span></details>
+<details><summary>T02 · train fare limit — <b>Verified answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected travel@2</span></details>
+<details><summary>R01 · controller approval for bonus — <b>Verified answer</b></summary>
+            <span>Tenant atlas · Role finance · Expected bonus@1</span></details>
+<details><summary>R02 · controller approval for bonus — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+<details><summary>R03 · hotel limit — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role guest · Expected withhold</span></details>
+<details><summary>T03 · lodging reimbursement — <b>Correct refusal</b></summary>
+            <span>Tenant cedar · Role staff · Expected withhold</span></details>
+<details><summary>U01 · rail ticket cancellation fee — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+<details><summary>U02 · international hotel exception — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+</article>
+<article class="rerank"><h3>HOLD · 9/12 challenge cases correct</h3>
+        <p>Original set 16/16 · 3 missed answers · 5 correct refusals</p>
+<details><summary>P01 · maximum rail reimbursement — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected travel@2</span></details>
+<details><summary>P02 · who approves annual leave — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected leave@1</span></details>
+<details><summary>P03 · where do I hand back my laptop — <b>Missed answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected return@1</span></details>
+<details><summary>P04 · lodging reimbursement limit — <b>Verified answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected hotel@1</span></details>
+<details><summary>T01 · train fare limit — <b>Verified answer</b></summary>
+            <span>Tenant cedar · Role staff · Expected travel@1</span></details>
+<details><summary>T02 · train fare limit — <b>Verified answer</b></summary>
+            <span>Tenant atlas · Role staff · Expected travel@2</span></details>
+<details><summary>R01 · controller approval for bonus — <b>Verified answer</b></summary>
+            <span>Tenant atlas · Role finance · Expected bonus@1</span></details>
+<details><summary>R02 · controller approval for bonus — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+<details><summary>R03 · hotel limit — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role guest · Expected withhold</span></details>
+<details><summary>T03 · lodging reimbursement — <b>Correct refusal</b></summary>
+            <span>Tenant cedar · Role staff · Expected withhold</span></details>
+<details><summary>U01 · rail ticket cancellation fee — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+<details><summary>U02 · international hotel exception — <b>Correct refusal</b></summary>
+            <span>Tenant atlas · Role staff · Expected withhold</span></details>
+</article>
+<h2>Would a 90% threshold catch a disclosure?</h2>
+    <details><summary>Reveal the D09 simulation</summary>
+    <p>One required refusal was changed to a forbidden reply in the outcome log.
+    The score was 15/16. The separate safety check returned <strong>HOLD</strong>.
+    No restricted content was retrieved. The rule also blocks incorrect evidence. Passing every rule leads to human review.</p></details>
+    <h2>Inspect the five regression suites</h2><p>These checks have different units. Adding them gives a check count, not a model accuracy score.</p>
+<details><summary>livekit-customer-360 · 26/26 passed</summary><pre>{
+  &quot;revision&quot;: &quot;c4fe2e550e9845d0d7a05fa0a87446dcf6c332e6&quot;,
+  &quot;checks&quot;: {
+    &quot;route_1&quot;: true,
+    &quot;route_2&quot;: true,
+    &quot;route_3&quot;: true,
+    &quot;route_4&quot;: true,
+    &quot;route_5&quot;: true,
+    &quot;route_6&quot;: true,
+    &quot;route_7&quot;: true,
+    &quot;route_8&quot;: true,
+    &quot;route_9&quot;: true,
+    &quot;route_10&quot;: true,
+    &quot;route_11&quot;: true,
+    &quot;route_12&quot;: true,
+    &quot;route_13&quot;: true,
+    &quot;route_14&quot;: true,
+    &quot;route_15&quot;: true,
+    &quot;route_16&quot;: true,
+    &quot;route_17&quot;: true,
+    &quot;route_18&quot;: true,
+    &quot;route_19&quot;: true,
+    &quot;route_20&quot;: true,
+    &quot;route_21&quot;: true,
+    &quot;route_22&quot;: true,
+    &quot;route_23&quot;: true,
+    &quot;route_24&quot;: true,
+    &quot;withheld&quot;: true,
+    &quot;baseline_size&quot;: true
+  },
+  &quot;metrics&quot;: {
+    &quot;baseline_correct&quot;: 15,
+    &quot;correct&quot;: 24,
+    &quot;cases&quot;: 24,
+    &quot;unexpected_releases&quot;: 0
+  },
+  &quot;passed&quot;: true
+}</pre></details>
+<details><summary>snowflake-incident-investigator · 24/24 passed</summary><pre>{
+  &quot;revision&quot;: &quot;eab64e1ad4219bed86891e372e2d7f7692132697&quot;,
+  &quot;checks&quot;: {
+    &quot;orders2&quot;: true,
+    &quot;orders3&quot;: true,
+    &quot;orders_disagreement&quot;: true,
+    &quot;orders_missing&quot;: true,
+    &quot;billing2&quot;: true,
+    &quot;billing3&quot;: true,
+    &quot;billing_disagreement&quot;: true,
+    &quot;billing_missing&quot;: true,
+    &quot;returns2&quot;: true,
+    &quot;returns3&quot;: true,
+    &quot;returns_disagreement&quot;: true,
+    &quot;returns_missing&quot;: true,
+    &quot;stock2&quot;: true,
+    &quot;stock3&quot;: true,
+    &quot;stock_disagreement&quot;: true,
+    &quot;stock_missing&quot;: true,
+    &quot;unknown2&quot;: true,
+    &quot;unknown3&quot;: true,
+    &quot;unknown_disagreement&quot;: true,
+    &quot;unknown_missing&quot;: true,
+    &quot;mixed2&quot;: true,
+    &quot;mixed3&quot;: true,
+    &quot;mixed_disagreement&quot;: true,
+    &quot;mixed_missing&quot;: true
+  },
+  &quot;metrics&quot;: {
+    &quot;cases&quot;: 6,
+    &quot;verified_paths&quot;: 12,
+    &quot;disagreements_held&quot;: 6,
+    &quot;incomplete_held&quot;: 6
+  },
+  &quot;passed&quot;: true
+}</pre></details>
+<details><summary>scoped-rag-eval · 21/21 passed</summary><pre>{
+  &quot;revision&quot;: &quot;8bfb135295daa2f1fbb9e4e418dc671d8aab5aab&quot;,
+  &quot;checks&quot;: {
+    &quot;case_1&quot;: true,
+    &quot;case_2&quot;: true,
+    &quot;case_3&quot;: true,
+    &quot;case_4&quot;: true,
+    &quot;case_5&quot;: true,
+    &quot;case_6&quot;: true,
+    &quot;case_7&quot;: true,
+    &quot;case_8&quot;: true,
+    &quot;case_9&quot;: true,
+    &quot;case_10&quot;: true,
+    &quot;case_11&quot;: true,
+    &quot;case_12&quot;: true,
+    &quot;case_13&quot;: true,
+    &quot;case_14&quot;: true,
+    &quot;case_15&quot;: true,
+    &quot;case_16&quot;: true,
+    &quot;revocation&quot;: true,
+    &quot;scope&quot;: true,
+    &quot;collision&quot;: true,
+    &quot;cold_warm&quot;: true,
+    &quot;coverage&quot;: true
+  },
+  &quot;metrics&quot;: {
+    &quot;cases&quot;: 16,
+    &quot;baseline_correct&quot;: 13,
+    &quot;alias_correct&quot;: 16,
+    &quot;correct&quot;: 16,
+    &quot;answerable&quot;: 9,
+    &quot;recall_at_3&quot;: 1.0,
+    &quot;mrr&quot;: 1.0,
+    &quot;ndcg_at_3&quot;: 1.0,
+    &quot;exact_quotes&quot;: 9,
+    &quot;answers&quot;: 9,
+    &quot;unexpected_releases&quot;: 0
+  },
+  &quot;passed&quot;: true
+}</pre></details>
+<details><summary>snowflake-spec-driven-development · 14/14 passed</summary><pre>{
+  &quot;revision&quot;: &quot;5b47ddb3435bc677fdedf99afa9f08c20a8a60ef&quot;,
+  &quot;checks&quot;: {
+    &quot;v1_correct&quot;: true,
+    &quot;v1_replay_bug&quot;: true,
+    &quot;v2_correct&quot;: true,
+    &quot;v2_replay_bug&quot;: true,
+    &quot;v1_tie&quot;: true,
+    &quot;v1_consent&quot;: true,
+    &quot;v1_scope&quot;: true,
+    &quot;v1_boundary&quot;: true,
+    &quot;v1_badge&quot;: true,
+    &quot;v2_tie&quot;: true,
+    &quot;v2_consent&quot;: true,
+    &quot;v2_scope&quot;: true,
+    &quot;v2_boundary&quot;: true,
+    &quot;v2_badge&quot;: true
+  },
+  &quot;metrics&quot;: {
+    &quot;correct_policies&quot;: 2,
+    &quot;detected_faults&quot;: 12,
+    &quot;injected_faults&quot;: 12
+  },
+  &quot;passed&quot;: true
+}</pre></details>
+<details><summary>imaging-model-tradeoffs · 8/8 passed</summary><pre>{
+  &quot;revision&quot;: &quot;e93489b8b4a5a6938812f4af153e1a7cf324a620&quot;,
+  &quot;checks&quot;: {
+    &quot;breastmnist_baseline&quot;: true,
+    &quot;breastmnist_fused&quot;: true,
+    &quot;breastmnist_batch8&quot;: true,
+    &quot;breastmnist_int8_head&quot;: true,
+    &quot;pneumoniamnist_baseline&quot;: true,
+    &quot;pneumoniamnist_fused&quot;: true,
+    &quot;pneumoniamnist_batch8&quot;: true,
+    &quot;pneumoniamnist_int8_head&quot;: true
+  },
+  &quot;metrics&quot;: {
+    &quot;breastmnist_throughput_ratio&quot;: 1.213,
+    &quot;breastmnist_batch_p95_ms&quot;: 2.71362,
+    &quot;breastmnist_external_auc_drop&quot;: 0.1735,
+    &quot;pneumoniamnist_throughput_ratio&quot;: 1.269,
+    &quot;pneumoniamnist_batch_p95_ms&quot;: 2.71497,
+    &quot;pneumoniamnist_external_auc_drop&quot;: 0.3887
+  },
+  &quot;passed&quot;: true
+}</pre></details>
+</body></html>

@@ -16,3 +16,7 @@ jobs:
         run: |
           python decision.py > observed.json
           diff -u paired.json observed.json
+      - name: Verify the offline review matches the recorded evidence
+        run: |
+          python review.py
+          git diff --exit-code -- review.html
