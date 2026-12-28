@@ -1,4 +1,22 @@
-# Applied AI evaluation platform
+# AI Research and Evaluation Framework for Tool-Using Agents
+
+**Can a model score 91% and still miss every upstream incident?** A learned routing policy passed 102 of 112 synthetic investigations. All ten failures involved stale source data. Reweighting rare outcomes recovered those ten cases across three training seeds.
+
+[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](acceleration/run.py)
+
+## What changed after each intervention?
+
+| Experiment | What changed | What stayed the same |
+|---|---|---|
+| Reinforcement learning for tool use | Upstream recall rose from 0/10 to 10/10 | The verifier still required two evidence reads |
+| Sparse autoencoder feature steering | The gross revenue score rose relative to net revenue | No paired net example switched to gross |
+| Selective prediction in retrieval | Two ambiguous answers became abstentions | The existing retriever alone already passed 16/16 |
+
+[Inspect the methods](acceleration/README.md) · [Downloadable offline report](research-review.html) · [Check the reported counts](test_research.py)
+
+Run `python -m unittest test_research` to verify the recorded claims with the standard library. The training protocol uses PyTorch. All three studies use synthetic inputs.
+
+## Separate release review across five applications
 
 **All 93 regression checks passed. I still recommended holding the retrieval release.**
 

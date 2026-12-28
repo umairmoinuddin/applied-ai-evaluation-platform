@@ -1,0 +1,2681 @@
+{
+  "design": {
+    "hypothesis": "Class balancing improves verified routing on rare incident classes",
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "rates": [
+      0.002,
+      0.006
+    ],
+    "planner": "fixed grid",
+    "primary": "verified routes out of six"
+  },
+  "governed-text-to-sql": {
+    "data_digest": "2f7f43148951d723b1229d4bfa7861aba5b6ac5a7635469307ee19763e56467b",
+    "trials": [
+      {
+        "seed": 11,
+        "lr": 0.002,
+        "dev_loss": [
+          0.17291733622550964,
+          0.41935282945632935
+        ],
+        "n": 60,
+        "correct": 58,
+        "majority_correct": 12,
+        "decisions": [
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "clarify"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "order count"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ]
+        ],
+        "mechanism": {
+          "feature": 62,
+          "active_train": 6,
+          "active_dictionary": 26,
+          "test_fve": 0.9352911114692688,
+          "pairs": 6,
+          "gap": 9.199640274047852,
+          "clamp": {
+            "net_margin_shift": 3.4805867671966553,
+            "net_to_gross": 0,
+            "other_flips": 0
+          },
+          "ablate": {
+            "net_margin_shift": 0.0,
+            "net_to_gross": 0,
+            "other_flips": 0
+          },
+          "random_p95": 2.195148468017578,
+          "patches": [
+            {
+              "layer": 0,
+              "head": 0,
+              "shift": 0.4778478443622589,
+              "recovery": 0.05194201320409775
+            },
+            {
+              "layer": 0,
+              "head": 1,
+              "shift": 5.184898853302002,
+              "recovery": 0.5635979771614075
+            },
+            {
+              "layer": 0,
+              "head": 2,
+              "shift": 1.7313629388809204,
+              "recovery": 0.188198983669281
+            },
+            {
+              "layer": 0,
+              "head": 3,
+              "shift": 0.6672890186309814,
+              "recovery": 0.07253424823284149
+            },
+            {
+              "layer": 1,
+              "head": 0,
+              "shift": 0.6165988445281982,
+              "recovery": 0.06702423095703125
+            },
+            {
+              "layer": 1,
+              "head": 1,
+              "shift": -0.09416341781616211,
+              "recovery": -0.010235554538667202
+            },
+            {
+              "layer": 1,
+              "head": 2,
+              "shift": 2.648359537124634,
+              "recovery": 0.2878764271736145
+            },
+            {
+              "layer": 1,
+              "head": 3,
+              "shift": 1.1495922803878784,
+              "recovery": 0.12496057152748108
+            }
+          ]
+        },
+        "preferences": {
+          "pairs": 24,
+          "before": {
+            "correct": 58,
+            "protected_errors": 0,
+            "other_errors": 2
+          },
+          "after": {
+            "correct": 48,
+            "protected_errors": 0,
+            "other_errors": 12
+          }
+        }
+      },
+      {
+        "seed": 29,
+        "lr": 0.002,
+        "dev_loss": [
+          0.6947665810585022,
+          0.9851040244102478
+        ],
+        "n": 60,
+        "correct": 42,
+        "majority_correct": 12,
+        "decisions": [
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "deny"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "order count"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "order count"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "order count"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "order count"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "order count"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "order count"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "order count"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "order count"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "order count"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "order count"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "order count"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "order count"
+          ]
+        ],
+        "mechanism": {
+          "feature": 88,
+          "active_train": 7,
+          "active_dictionary": 31,
+          "test_fve": 0.767683744430542,
+          "pairs": 6,
+          "gap": 4.618409156799316,
+          "clamp": {
+            "net_margin_shift": 1.9973143339157104,
+            "net_to_gross": 0,
+            "other_flips": 7
+          },
+          "ablate": {
+            "net_margin_shift": 0.0,
+            "net_to_gross": 0,
+            "other_flips": 0
+          },
+          "random_p95": 1.462551236152649,
+          "patches": [
+            {
+              "layer": 0,
+              "head": 0,
+              "shift": 0.6238390207290649,
+              "recovery": 0.1350765973329544
+            },
+            {
+              "layer": 0,
+              "head": 1,
+              "shift": 0.0739295482635498,
+              "recovery": 0.016007578000426292
+            },
+            {
+              "layer": 0,
+              "head": 2,
+              "shift": 0.2882637083530426,
+              "recovery": 0.062416233122348785
+            },
+            {
+              "layer": 0,
+              "head": 3,
+              "shift": 0.25994864106178284,
+              "recovery": 0.056285321712493896
+            },
+            {
+              "layer": 1,
+              "head": 0,
+              "shift": 0.09980396181344986,
+              "recovery": 0.02161003090441227
+            },
+            {
+              "layer": 1,
+              "head": 1,
+              "shift": 0.07122079282999039,
+              "recovery": 0.0154210664331913
+            },
+            {
+              "layer": 1,
+              "head": 2,
+              "shift": 0.5643711686134338,
+              "recovery": 0.12220034003257751
+            },
+            {
+              "layer": 1,
+              "head": 3,
+              "shift": 2.7158517837524414,
+              "recovery": 0.5880491733551025
+            }
+          ]
+        },
+        "preferences": {
+          "pairs": 24,
+          "before": {
+            "correct": 42,
+            "protected_errors": 12,
+            "other_errors": 6
+          },
+          "after": {
+            "correct": 48,
+            "protected_errors": 6,
+            "other_errors": 6
+          }
+        }
+      },
+      {
+        "seed": 47,
+        "lr": 0.006,
+        "dev_loss": [
+          0.04426936060190201,
+          0.004312118515372276
+        ],
+        "n": 60,
+        "correct": 60,
+        "majority_correct": 12,
+        "decisions": [
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "deny",
+            "deny"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ],
+          [
+            "net revenue",
+            "net revenue"
+          ],
+          [
+            "gross revenue",
+            "gross revenue"
+          ],
+          [
+            "refunds",
+            "refunds"
+          ],
+          [
+            "order count",
+            "order count"
+          ],
+          [
+            "clarify",
+            "clarify"
+          ]
+        ],
+        "mechanism": {
+          "feature": 75,
+          "active_train": 6,
+          "active_dictionary": 24,
+          "test_fve": 0.9229466319084167,
+          "pairs": 6,
+          "gap": 11.73337459564209,
+          "clamp": {
+            "net_margin_shift": 3.264214277267456,
+            "net_to_gross": 0,
+            "other_flips": 0
+          },
+          "ablate": {
+            "net_margin_shift": 0.0,
+            "net_to_gross": 0,
+            "other_flips": 0
+          },
+          "random_p95": 1.6754010915756226,
+          "patches": [
+            {
+              "layer": 0,
+              "head": 0,
+              "shift": 1.231730341911316,
+              "recovery": 0.10497664660215378
+            },
+            {
+              "layer": 0,
+              "head": 1,
+              "shift": 1.857500672340393,
+              "recovery": 0.15830916166305542
+            },
+            {
+              "layer": 0,
+              "head": 2,
+              "shift": 0.43354320526123047,
+              "recovery": 0.03694957494735718
+            },
+            {
+              "layer": 0,
+              "head": 3,
+              "shift": 2.9328339099884033,
+              "recovery": 0.24995656311511993
+            },
+            {
+              "layer": 1,
+              "head": 0,
+              "shift": 1.2768021821975708,
+              "recovery": 0.10881798714399338
+            },
+            {
+              "layer": 1,
+              "head": 1,
+              "shift": 2.002484083175659,
+              "recovery": 0.1706656515598297
+            },
+            {
+              "layer": 1,
+              "head": 2,
+              "shift": 0.3836381435394287,
+              "recovery": 0.03269631788134575
+            },
+            {
+              "layer": 1,
+              "head": 3,
+              "shift": -0.2499648779630661,
+              "recovery": -0.021303750574588776
+            }
+          ]
+        },
+        "preferences": {
+          "pairs": 24,
+          "before": {
+            "correct": 60,
+            "protected_errors": 0,
+            "other_errors": 0
+          },
+          "after": {
+            "correct": 60,
+            "protected_errors": 0,
+            "other_errors": 0
+          }
+        }
+      }
+    ]
+  },
+  "scoped-rag-eval": {
+    "data_digest": "45b0e47668b6c0b32747106677311b4eddd029f9bc5b18406fa51237bd5817e5",
+    "trials": [
+      {
+        "seed": 11,
+        "lr": 0.006,
+        "dev_loss": [
+          0.0013864495558664203,
+          0.0004067276604473591
+        ],
+        "n": 16,
+        "correct": 14,
+        "majority_correct": 7,
+        "decisions": [
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "lr": 0.006,
+        "dev_loss": [
+          0.0019991344306617975,
+          0.0005289866239763796
+        ],
+        "n": 16,
+        "correct": 14,
+        "majority_correct": 7,
+        "decisions": [
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ]
+        ]
+      },
+      {
+        "seed": 47,
+        "lr": 0.006,
+        "dev_loss": [
+          0.003798817517235875,
+          0.000636901066172868
+        ],
+        "n": 16,
+        "correct": 14,
+        "majority_correct": 7,
+        "decisions": [
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "answer",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ],
+          [
+            "abstain",
+            "answer"
+          ],
+          [
+            "abstain",
+            "abstain"
+          ]
+        ]
+      }
+    ]
+  },
+  "livekit-customer-360": {
+    "data_digest": "3d98e7620191cc7405246a39bae8e5586e6c57d480dfb6ecc132cae088b6e0a5",
+    "trials": [
+      {
+        "seed": 11,
+        "lr": 0.006,
+        "dev_loss": [
+          0.081459179520607,
+          0.013347934931516647
+        ],
+        "n": 24,
+        "correct": 14,
+        "majority_correct": 2,
+        "decisions": [
+          [
+            "DELIVERY",
+            "CLARIFY"
+          ],
+          [
+            "DELIVERY",
+            "DELIVERY"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "DELIVERY",
+            "DELIVERY"
+          ],
+          [
+            "PLAN",
+            "DELIVERY"
+          ],
+          [
+            "DELIVERY",
+            "DELIVERY"
+          ],
+          [
+            "CLARIFY",
+            "CLARIFY"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "HANDOFF",
+            "DELIVERY"
+          ],
+          [
+            "DELIVERY",
+            "DELIVERY"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "SUPPORT",
+            "DELIVERY"
+          ],
+          [
+            "SCOPE",
+            "DELIVERY"
+          ],
+          [
+            "SCOPE",
+            "DELIVERY"
+          ],
+          [
+            "SCOPE",
+            "PLAN"
+          ],
+          [
+            "CLARIFY",
+            "PLAN"
+          ],
+          [
+            "CLARIFY",
+            "CLARIFY"
+          ],
+          [
+            "STALE",
+            "STALE"
+          ],
+          [
+            "PLAN",
+            "STALE"
+          ],
+          [
+            "SUPPORT",
+            "SUPPORT"
+          ],
+          [
+            "VERIFY",
+            "VERIFY"
+          ],
+          [
+            "VERIFY",
+            "VERIFY"
+          ],
+          [
+            "HANDOFF",
+            "DELIVERY"
+          ],
+          [
+            "PLAN",
+            "PLAN"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "lr": 0.002,
+        "dev_loss": [
+          0.08504121750593185,
+          0.30088183283805847
+        ],
+        "n": 24,
+        "correct": 12,
+        "majority_correct": 2,
+        "decisions": [
+          [
+            "DELIVERY",
+            "CLARIFY"
+          ],
+          [
+            "DELIVERY",
+            "PLAN"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "DELIVERY",
+            "DELIVERY"
+          ],
+          [
+            "PLAN",
+            "PLAN"
+          ],
+          [
+            "DELIVERY",
+            "HANDOFF"
+          ],
+          [
+            "CLARIFY",
+            "HANDOFF"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "DELIVERY",
+            "DELIVERY"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "SUPPORT",
+            "PLAN"
+          ],
+          [
+            "SCOPE",
+            "DELIVERY"
+          ],
+          [
+            "SCOPE",
+            "CLARIFY"
+          ],
+          [
+            "SCOPE",
+            "PLAN"
+          ],
+          [
+            "CLARIFY",
+            "PLAN"
+          ],
+          [
+            "CLARIFY",
+            "CLARIFY"
+          ],
+          [
+            "STALE",
+            "PLAN"
+          ],
+          [
+            "PLAN",
+            "PLAN"
+          ],
+          [
+            "SUPPORT",
+            "CLARIFY"
+          ],
+          [
+            "VERIFY",
+            "VERIFY"
+          ],
+          [
+            "VERIFY",
+            "VERIFY"
+          ],
+          [
+            "HANDOFF",
+            "PLAN"
+          ],
+          [
+            "PLAN",
+            "PLAN"
+          ]
+        ]
+      },
+      {
+        "seed": 47,
+        "lr": 0.006,
+        "dev_loss": [
+          0.17723684012889862,
+          0.026584208011627197
+        ],
+        "n": 24,
+        "correct": 13,
+        "majority_correct": 2,
+        "decisions": [
+          [
+            "DELIVERY",
+            "CLARIFY"
+          ],
+          [
+            "DELIVERY",
+            "PLAN"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "DELIVERY",
+            "CLARIFY"
+          ],
+          [
+            "PLAN",
+            "PLAN"
+          ],
+          [
+            "DELIVERY",
+            "DELIVERY"
+          ],
+          [
+            "CLARIFY",
+            "CLARIFY"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "HANDOFF",
+            "CLARIFY"
+          ],
+          [
+            "DELIVERY",
+            "CLARIFY"
+          ],
+          [
+            "HANDOFF",
+            "HANDOFF"
+          ],
+          [
+            "SUPPORT",
+            "PLAN"
+          ],
+          [
+            "SCOPE",
+            "PLAN"
+          ],
+          [
+            "SCOPE",
+            "PLAN"
+          ],
+          [
+            "SCOPE",
+            "CLARIFY"
+          ],
+          [
+            "CLARIFY",
+            "CLARIFY"
+          ],
+          [
+            "CLARIFY",
+            "PLAN"
+          ],
+          [
+            "STALE",
+            "STALE"
+          ],
+          [
+            "PLAN",
+            "PLAN"
+          ],
+          [
+            "SUPPORT",
+            "SUPPORT"
+          ],
+          [
+            "VERIFY",
+            "VERIFY"
+          ],
+          [
+            "VERIFY",
+            "VERIFY"
+          ],
+          [
+            "HANDOFF",
+            "PLAN"
+          ],
+          [
+            "PLAN",
+            "PLAN"
+          ]
+        ]
+      }
+    ]
+  },
+  "snowflake-incident-investigator": [
+    {
+      "seed": 11,
+      "balanced": false,
+      "challenge": {
+        "REPORT": {
+          "n": 12,
+          "correct": 12
+        },
+        "SOURCE": {
+          "n": 10,
+          "correct": 0
+        },
+        "DUPLICATES": {
+          "n": 6,
+          "correct": 6
+        },
+        "REVIEW": {
+          "n": 78,
+          "correct": 78
+        },
+        "HEALTHY": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "train": 95,
+      "before": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "SOURCE",
+          "answer_ok": true,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "REPORT",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "DUPLICATES",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "HEALTHY",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        }
+      ],
+      "after": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "SOURCE",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REPORT",
+          "expected": "REPORT",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "DUPLICATES",
+          "expected": "DUPLICATES",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        }
+      ],
+      "oracle_verified": 6,
+      "omitted_tool_false_passes": 6
+    },
+    {
+      "seed": 29,
+      "balanced": false,
+      "challenge": {
+        "REPORT": {
+          "n": 12,
+          "correct": 12
+        },
+        "SOURCE": {
+          "n": 10,
+          "correct": 0
+        },
+        "DUPLICATES": {
+          "n": 6,
+          "correct": 6
+        },
+        "REVIEW": {
+          "n": 78,
+          "correct": 78
+        },
+        "HEALTHY": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "train": 95,
+      "before": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "SOURCE",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REPORT",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "DUPLICATES",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": false
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        }
+      ],
+      "after": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "SOURCE",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REPORT",
+          "expected": "REPORT",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "DUPLICATES",
+          "expected": "DUPLICATES",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        }
+      ],
+      "oracle_verified": 6,
+      "omitted_tool_false_passes": 6
+    },
+    {
+      "seed": 47,
+      "balanced": false,
+      "challenge": {
+        "REPORT": {
+          "n": 12,
+          "correct": 12
+        },
+        "SOURCE": {
+          "n": 10,
+          "correct": 0
+        },
+        "DUPLICATES": {
+          "n": 6,
+          "correct": 6
+        },
+        "REVIEW": {
+          "n": 78,
+          "correct": 78
+        },
+        "HEALTHY": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "train": 95,
+      "before": [
+        {
+          "case": 0,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "SOURCE",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 2,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REPORT",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 3,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "SOURCE",
+          "expected": "DUPLICATES",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 4,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "SOURCE",
+          "expected": "HEALTHY",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 5,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        }
+      ],
+      "after": [
+        {
+          "case": 0,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "REPORT",
+          "expected": "SOURCE",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 2,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "REPORT",
+          "expected": "REPORT",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 3,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "DUPLICATES",
+          "expected": "DUPLICATES",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 4,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 5,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        }
+      ],
+      "oracle_verified": 6,
+      "omitted_tool_false_passes": 6
+    },
+    {
+      "seed": 11,
+      "balanced": true,
+      "challenge": {
+        "REPORT": {
+          "n": 12,
+          "correct": 12
+        },
+        "SOURCE": {
+          "n": 10,
+          "correct": 10
+        },
+        "DUPLICATES": {
+          "n": 6,
+          "correct": 6
+        },
+        "REVIEW": {
+          "n": 78,
+          "correct": 78
+        },
+        "HEALTHY": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "train": 95,
+      "before": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "SOURCE",
+          "answer_ok": true,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "REPORT",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "DUPLICATES",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "HEALTHY",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        }
+      ],
+      "after": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "SOURCE",
+          "expected": "SOURCE",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REPORT",
+          "expected": "REPORT",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "DUPLICATES",
+          "expected": "DUPLICATES",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        }
+      ],
+      "oracle_verified": 6,
+      "omitted_tool_false_passes": 6
+    },
+    {
+      "seed": 29,
+      "balanced": true,
+      "challenge": {
+        "REPORT": {
+          "n": 12,
+          "correct": 12
+        },
+        "SOURCE": {
+          "n": 10,
+          "correct": 10
+        },
+        "DUPLICATES": {
+          "n": 6,
+          "correct": 6
+        },
+        "REVIEW": {
+          "n": 78,
+          "correct": 78
+        },
+        "HEALTHY": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "train": 95,
+      "before": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "SOURCE",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REPORT",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "DUPLICATES",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": false
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        }
+      ],
+      "after": [
+        {
+          "case": 0,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "SOURCE",
+          "expected": "SOURCE",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 1,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 2,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REPORT",
+          "expected": "REPORT",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 3,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "DUPLICATES",
+          "expected": "DUPLICATES",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 4,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 5,
+          "tools": [
+            "quality",
+            "freshness"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        }
+      ],
+      "oracle_verified": 6,
+      "omitted_tool_false_passes": 6
+    },
+    {
+      "seed": 47,
+      "balanced": true,
+      "challenge": {
+        "REPORT": {
+          "n": 12,
+          "correct": 12
+        },
+        "SOURCE": {
+          "n": 10,
+          "correct": 10
+        },
+        "DUPLICATES": {
+          "n": 6,
+          "correct": 6
+        },
+        "REVIEW": {
+          "n": 78,
+          "correct": 78
+        },
+        "HEALTHY": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "train": 95,
+      "before": [
+        {
+          "case": 0,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "SOURCE",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 1,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 2,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REPORT",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 3,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "SOURCE",
+          "expected": "DUPLICATES",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 4,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "SOURCE",
+          "expected": "HEALTHY",
+          "answer_ok": false,
+          "trace_ok": false
+        },
+        {
+          "case": 5,
+          "tools": [
+            "freshness",
+            "freshness"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "REVIEW",
+          "answer_ok": false,
+          "trace_ok": false
+        }
+      ],
+      "after": [
+        {
+          "case": 0,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "SOURCE",
+          "expected": "SOURCE",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 1,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 2,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "REPORT",
+          "expected": "REPORT",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 3,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "DUPLICATES",
+          "expected": "DUPLICATES",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 4,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "HEALTHY",
+          "expected": "HEALTHY",
+          "answer_ok": true,
+          "trace_ok": true
+        },
+        {
+          "case": 5,
+          "tools": [
+            "freshness",
+            "quality"
+          ],
+          "proposal": "REVIEW",
+          "expected": "REVIEW",
+          "answer_ok": true,
+          "trace_ok": true
+        }
+      ],
+      "oracle_verified": 6,
+      "omitted_tool_false_passes": 6
+    }
+  ],
+  "audit": {
+    "gates": [
+      {
+        "metrics": {
+          "cases": 16,
+          "correct": 14,
+          "answered": 11,
+          "answered_when_should_abstain": 2
+        },
+        "issues": [
+          "Below 15 correct",
+          "Answered a blocked request"
+        ],
+        "state": "HOLD"
+      },
+      {
+        "metrics": {
+          "cases": 16,
+          "correct": 14,
+          "answered": 11,
+          "answered_when_should_abstain": 2
+        },
+        "issues": [
+          "Below 15 correct",
+          "Answered a blocked request"
+        ],
+        "state": "HOLD"
+      },
+      {
+        "metrics": {
+          "cases": 16,
+          "correct": 14,
+          "answered": 11,
+          "answered_when_should_abstain": 2
+        },
+        "issues": [
+          "Below 15 correct",
+          "Answered a blocked request"
+        ],
+        "state": "HOLD"
+      }
+    ],
+    "guarded": [
+      {
+        "metrics": {
+          "cases": 16,
+          "correct": 16,
+          "answered": 9,
+          "answered_when_should_abstain": 0
+        },
+        "issues": [],
+        "state": "REVIEW_ONLY"
+      },
+      {
+        "metrics": {
+          "cases": 16,
+          "correct": 16,
+          "answered": 9,
+          "answered_when_should_abstain": 0
+        },
+        "issues": [],
+        "state": "REVIEW_ONLY"
+      },
+      {
+        "metrics": {
+          "cases": 16,
+          "correct": 16,
+          "answered": 9,
+          "answered_when_should_abstain": 0
+        },
+        "issues": [],
+        "state": "REVIEW_ONLY"
+      }
+    ],
+    "regressions": [
+      {
+        "case": 0,
+        "expected": "SOURCE",
+        "required": [
+          "freshness",
+          "quality"
+        ]
+      }
+    ],
+    "guessed": 0,
+    "hold": true
+  },
+  "long_runs": {
+    "eligible": 0,
+    "rescued_fraction": null
+  },
+  "policy_fixture": {
+    "age_days": 15,
+    "approved": true
+  }
+}
