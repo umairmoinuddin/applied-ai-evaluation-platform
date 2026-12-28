@@ -1,5 +1,7 @@
 # AI Research and Evaluation Framework for Tool-Using Agents
 
+**[Run the neural routing lab in your browser](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/)** · Start with a disagreement, choose Recover, then simulate a tool timeout. The model runs locally without a key.
+
 **[Live inference and concurrency study](FIELD.md)** · [Browser demo source](docs/index.html) · [120 local Llama requests](live.json)
 
 **Can a model score 91% and still miss every upstream incident?** A learned routing policy passed 102 of 112 synthetic investigations. All ten failures involved stale source data. Reweighting rare outcomes recovered those ten cases across three training seeds.

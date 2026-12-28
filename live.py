@@ -4,8 +4,8 @@ import json
 import math
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from time import perf_counter
 from pathlib import Path
+from time import perf_counter
 
 
 def measure(workers, rows, call):
@@ -17,7 +17,7 @@ def measure(workers, rows, call):
         try:
             result = call(metrics)
         except (TimeoutError, ConnectionError):
-            result = dict(verified=False, route="REVIEW", error="unavailable")
+            result = {"verified": False, "route": "REVIEW", "error": "unavailable"}
         return dict(
             span=i,
             parent=f"batch-{workers}",
@@ -50,8 +50,8 @@ if __name__ == "__main__":
     sys.path.insert(
         0, str(Path(__file__).resolve().parents[1] / "snowflake-incident-investigator")
     )
-    from investigator import Investigation, ACTIONS, snapshot
-    from research_prompt import RULES, MODEL, request
+    from investigator import ACTIONS, Investigation, snapshot
+    from research_prompt import MODEL, RULES, request
 
     def agent(m):
         env = Investigation(m)
@@ -59,42 +59,42 @@ if __name__ == "__main__":
         env.read("quality")
         response = request(
             "/api/generate",
-            dict(
-                model=MODEL,
-                prompt=RULES
+            {
+                "model": MODEL,
+                "prompt": RULES
                 + " Return a JSON object with the route. "
                 + json.dumps(env.evidence),
-                stream=False,
-                options=dict(temperature=0, seed=11, num_predict=48),
-                format={
+                "stream": False,
+                "options": {"temperature": 0, "seed": 11, "num_predict": 48},
+                "format": {
                     "type": "object",
                     "properties": {"route": {"type": "string", "enum": list(ACTIONS)}},
                     "required": ["route"],
                 },
-            ),
+            },
         )
         choice = json.loads(response["response"])["route"]
         result = env.conclude(choice)
-        return dict(
-            route=result["route"],
-            proposal=choice,
-            verified=result["verified"],
-            tools=result["trajectory"],
-            tokens=response["prompt_eval_count"] + response["eval_count"],
-        )
+        return {
+            "route": result["route"],
+            "proposal": choice,
+            "verified": result["verified"],
+            "tools": result["trajectory"],
+            "tokens": response["prompt_eval_count"] + response["eval_count"],
+        }
 
     digest = next(
         x["digest"] for x in request("/api/tags")["models"] if x["name"] == MODEL
     )
-    rows = list(sorted(snapshot().items())) * 5
+    rows = sorted(snapshot().items()) * 5
     agent(rows[0][1])
     print(
         json.dumps(
-            dict(
-                model=MODEL,
-                digest=digest,
-                runs=[measure(n, rows, agent) for n in (1, 3, 3, 1)],
-            ),
+            {
+                "model": MODEL,
+                "digest": digest,
+                "runs": [measure(n, rows, agent) for n in (1, 3, 3, 1)],
+            },
             indent=2,
         )
     )

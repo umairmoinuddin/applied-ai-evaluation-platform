@@ -4,6 +4,7 @@ import json
 import sys
 from itertools import product
 from pathlib import Path
+
 import torch
 from torch import nn
 
@@ -33,14 +34,14 @@ def fit():
             torch.tensor([[a / 60, b / 60, float(c)] for a, b, c in grid])
         ).argmax(1)
     incorrect = [r for i, r in enumerate(grid) if labels[pred[i]] != classify(r)]
-    return dict(
-        labels=labels,
-        params=[p.tolist() for p in net.parameters()],
-        train=len(rows),
-        test=len(grid),
-        errors=len(incorrect),
-        example=incorrect[0],
-    )
+    return {
+        "labels": labels,
+        "params": [p.tolist() for p in net.parameters()],
+        "train": len(rows),
+        "test": len(grid),
+        "errors": len(incorrect),
+        "example": incorrect[0],
+    }
 
 
 if __name__ == "__main__":
