@@ -1,0 +1,2814 @@
+{
+  "model": "llama3.2:latest",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "runs": [
+    {
+      "workers": 1,
+      "wall_ms": 6504.92,
+      "verified": 15,
+      "tokens": 4105,
+      "tokens_per_verified": 273.67,
+      "p50_ms": 216.72,
+      "p95_ms": 221.44,
+      "p99_ms": 288.67,
+      "spans": [
+        {
+          "span": 0,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 0.31,
+          "ms": 163.12,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 5.541
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 2.25
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 1,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 163.47,
+          "ms": 288.67,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.875
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.833
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 2,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 452.19,
+          "ms": 216.72,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.583
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 3,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 668.94,
+          "ms": 211.86,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.083
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.541
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 4,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 880.83,
+          "ms": 219.59,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 5,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 1100.47,
+          "ms": 215.91,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.542
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.667
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 6,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 1316.41,
+          "ms": 217.12,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.583
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.708
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 7,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 1533.57,
+          "ms": 212.15,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.583
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.75
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 8,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 1745.75,
+          "ms": 217.2,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.166
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.375
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 9,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 1962.99,
+          "ms": 211.37,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.458
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.667
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 10,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 2174.39,
+          "ms": 220.66,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.292
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.625
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 11,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 2395.09,
+          "ms": 217.16,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.75
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 12,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 2612.28,
+          "ms": 218.3,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.541
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.666
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 13,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 2830.62,
+          "ms": 215.27,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.541
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.667
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 14,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 3045.93,
+          "ms": 217.07,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.125
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 15,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 3263.04,
+          "ms": 211.88,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.125
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.584
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 16,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 3474.95,
+          "ms": 220.46,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.542
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.625
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 17,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 3695.45,
+          "ms": 216.52,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.417
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.75
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 18,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 3912.0,
+          "ms": 218.08,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.166
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.75
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 19,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 4130.12,
+          "ms": 211.45,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.541
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.666
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 20,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 4341.6,
+          "ms": 217.65,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.25
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.584
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 21,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 4559.28,
+          "ms": 211.18,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.666
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.417
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 22,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 4770.48,
+          "ms": 219.67,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.417
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 23,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 4990.18,
+          "ms": 216.71,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.042
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.417
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 24,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 5206.92,
+          "ms": 217.87,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.792
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 25,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 5424.82,
+          "ms": 211.29,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.333
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.458
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 26,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 5636.14,
+          "ms": 217.83,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.875
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.292
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 27,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 5854.0,
+          "ms": 212.78,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.166
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 28,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 6066.82,
+          "ms": 221.44,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.167
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 29,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 6288.29,
+          "ms": 216.49,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.667
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            }
+          ],
+          "tokens": 136
+        }
+      ]
+    },
+    {
+      "workers": 3,
+      "wall_ms": 6445.68,
+      "verified": 15,
+      "tokens": 4105,
+      "tokens_per_verified": 273.67,
+      "p50_ms": 644.03,
+      "p95_ms": 651.52,
+      "p99_ms": 652.36,
+      "spans": [
+        {
+          "span": 0,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 0.18,
+          "ms": 434.73,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 4.375
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.792
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 1,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 0.51,
+          "ms": 644.63,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.417
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.458
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 2,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 0.75,
+          "ms": 217.82,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.833
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.292
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 3,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 218.58,
+          "ms": 637.23,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.541
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.584
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 4,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 434.92,
+          "ms": 639.14,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.167
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 5,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 645.16,
+          "ms": 644.06,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.125
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.458
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 6,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 855.83,
+          "ms": 650.03,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.75
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.667
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 7,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 1074.08,
+          "ms": 642.51,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 8,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 1289.25,
+          "ms": 643.21,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.25
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 9,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 1505.88,
+          "ms": 637.11,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 10,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 1716.61,
+          "ms": 645.33,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.583
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 11,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 1932.47,
+          "ms": 644.39,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.416
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 12,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 2143.02,
+          "ms": 651.3,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 13,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 2361.95,
+          "ms": 642.56,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.25
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.458
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 14,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 2576.88,
+          "ms": 644.03,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.541
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 15,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 2794.34,
+          "ms": 637.21,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.583
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 16,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 3004.53,
+          "ms": 646.72,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.625
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 17,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 3220.93,
+          "ms": 645.21,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.584
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.5
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 18,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 3431.56,
+          "ms": 651.52,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 19,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 3651.27,
+          "ms": 642.16,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.584
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 20,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 3866.15,
+          "ms": 644.03,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.541
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 21,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 4083.11,
+          "ms": 639.49,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.875
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.709
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 22,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 4293.45,
+          "ms": 648.51,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 23,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 4510.19,
+          "ms": 647.5,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.375
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.292
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 24,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 4722.61,
+          "ms": 652.36,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.0
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.333
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 25,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 4941.97,
+          "ms": 643.33,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.458
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.541
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 26,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 5157.72,
+          "ms": 643.58,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.875
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.667
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 27,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 5375.01,
+          "ms": 636.61,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.625
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 28,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 5585.33,
+          "ms": 644.81,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.25
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.958
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 29,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 5801.31,
+          "ms": 644.27,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.458
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 136
+        }
+      ]
+    },
+    {
+      "workers": 3,
+      "wall_ms": 7141.04,
+      "verified": 15,
+      "tokens": 4105,
+      "tokens_per_verified": 273.67,
+      "p50_ms": 693.33,
+      "p95_ms": 873.51,
+      "p99_ms": 892.69,
+      "spans": [
+        {
+          "span": 0,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 0.04,
+          "ms": 434.47,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.125
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.375
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 1,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 0.13,
+          "ms": 644.83,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.042
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.416
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 2,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 0.21,
+          "ms": 218.12,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.583
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.25
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 3,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 218.35,
+          "ms": 637.52,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 4,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 434.52,
+          "ms": 640.7,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.916
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.333
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 5,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 644.99,
+          "ms": 645.02,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.791
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.625
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 6,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 855.88,
+          "ms": 650.67,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.583
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 7,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 1075.26,
+          "ms": 641.71,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.917
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 8,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 1290.03,
+          "ms": 643.0,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 9,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 1506.57,
+          "ms": 637.1,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.458
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 10,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 1716.99,
+          "ms": 645.22,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.458
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 11,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 1933.04,
+          "ms": 644.42,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.625
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 12,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 2143.7,
+          "ms": 670.4,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.209
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.583
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 13,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 2362.23,
+          "ms": 725.55,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.458
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.417
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 14,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 2577.48,
+          "ms": 867.9,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.375
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.459
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 15,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 2814.3,
+          "ms": 892.69,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 4.917
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.75
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 16,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 3088.57,
+          "ms": 873.51,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.792
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 17,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 3445.58,
+          "ms": 771.05,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 143.875
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.791
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 18,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 3707.03,
+          "ms": 760.35,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.375
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 19,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 3962.1,
+          "ms": 748.18,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.583
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 20,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 4216.66,
+          "ms": 742.43,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.833
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.625
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 21,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 4467.4,
+          "ms": 719.1,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.791
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.667
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 22,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 4710.29,
+          "ms": 713.59,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.625
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 23,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 4959.11,
+          "ms": 696.52,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.625
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 24,
+          "parent": "batch-3",
+          "case": "billing",
+          "start_ms": 5186.53,
+          "ms": 703.61,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.25
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.75
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 25,
+          "parent": "batch-3",
+          "case": "mixed",
+          "start_ms": 5423.9,
+          "ms": 693.33,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.417
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.833
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 26,
+          "parent": "batch-3",
+          "case": "orders",
+          "start_ms": 5655.66,
+          "ms": 692.07,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.584
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.625
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 27,
+          "parent": "batch-3",
+          "case": "returns",
+          "start_ms": 5890.17,
+          "ms": 694.81,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.667
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.667
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 28,
+          "parent": "batch-3",
+          "case": "stock",
+          "start_ms": 6117.25,
+          "ms": 786.56,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.334
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.042
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 29,
+          "parent": "batch-3",
+          "case": "unknown",
+          "start_ms": 6347.76,
+          "ms": 792.79,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.875
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.709
+            }
+          ],
+          "tokens": 136
+        }
+      ]
+    },
+    {
+      "workers": 1,
+      "wall_ms": 6986.6,
+      "verified": 15,
+      "tokens": 4105,
+      "tokens_per_verified": 273.67,
+      "p50_ms": 233.28,
+      "p95_ms": 239.76,
+      "p99_ms": 241.12,
+      "spans": [
+        {
+          "span": 0,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 0.39,
+          "ms": 241.12,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 6.292
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.959
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 1,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 241.53,
+          "ms": 230.27,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.166
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.791
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 2,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 471.82,
+          "ms": 234.85,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.416
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.0
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 3,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 706.7,
+          "ms": 230.25,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.084
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.833
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 4,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 936.98,
+          "ms": 239.76,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.75
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.709
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 5,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 1176.77,
+          "ms": 236.87,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.833
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.792
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 6,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 1413.68,
+          "ms": 236.25,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.584
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.75
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 7,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 1649.96,
+          "ms": 225.48,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.875
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.667
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 8,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 1875.47,
+          "ms": 229.97,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.042
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 9,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 2105.46,
+          "ms": 227.67,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.125
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.375
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 10,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 2333.14,
+          "ms": 236.84,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.084
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.292
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 11,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 2570.02,
+          "ms": 234.17,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.208
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.834
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 12,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 2804.21,
+          "ms": 235.62,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 2.458
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.041
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 13,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 3039.86,
+          "ms": 228.32,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.958
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.584
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 14,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 3268.19,
+          "ms": 228.88,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.208
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.333
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 15,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 3497.11,
+          "ms": 221.8,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.417
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.625
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 16,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 3718.95,
+          "ms": 235.23,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.583
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.542
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 17,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 3954.22,
+          "ms": 229.96,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.208
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.5
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 18,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 4184.21,
+          "ms": 231.49,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 3.708
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 1.417
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 19,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 4415.71,
+          "ms": 228.3,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.791
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.333
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 20,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 4644.03,
+          "ms": 233.28,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.916
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.292
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 21,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 4877.32,
+          "ms": 229.81,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.959
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.292
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 22,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 5107.14,
+          "ms": 235.92,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.958
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.375
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 23,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 5343.07,
+          "ms": 238.36,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.083
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.333
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "span": 24,
+          "parent": "batch-1",
+          "case": "billing",
+          "start_ms": 5581.45,
+          "ms": 236.55,
+          "route": "SOURCE",
+          "proposal": "SOURCE",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.959
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.291
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 25,
+          "parent": "batch-1",
+          "case": "mixed",
+          "start_ms": 5818.01,
+          "ms": 229.97,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.083
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.333
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 26,
+          "parent": "batch-1",
+          "case": "orders",
+          "start_ms": 6047.99,
+          "ms": 233.57,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 0.792
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.375
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 27,
+          "parent": "batch-1",
+          "case": "returns",
+          "start_ms": 6281.57,
+          "ms": 238.06,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.125
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.417
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 28,
+          "parent": "batch-1",
+          "case": "stock",
+          "start_ms": 6519.65,
+          "ms": 238.34,
+          "route": "REVIEW",
+          "proposal": "SOURCE",
+          "verified": false,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.0
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.292
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "span": 29,
+          "parent": "batch-1",
+          "case": "unknown",
+          "start_ms": 6758.0,
+          "ms": 228.55,
+          "route": "REVIEW",
+          "proposal": "REVIEW",
+          "verified": true,
+          "tools": [
+            {
+              "tool": "freshness",
+              "cache_hit": false,
+              "elapsed_us": 1.125
+            },
+            {
+              "tool": "quality",
+              "cache_hit": false,
+              "elapsed_us": 0.417
+            }
+          ],
+          "tokens": 136
+        }
+      ]
+    }
+  ]
+}
