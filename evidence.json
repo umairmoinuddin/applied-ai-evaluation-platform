@@ -1,0 +1,45 @@
+{
+  "challenge_aliases": [
+    9,
+    12,
+    "HOLD"
+  ],
+  "challenge_literal": [
+    6,
+    12,
+    "HOLD"
+  ],
+  "challenge_rerank": [
+    9,
+    12,
+    "HOLD"
+  ],
+  "original_aliases": [
+    16,
+    16,
+    "HUMAN_REVIEW"
+  ],
+  "original_literal": [
+    13,
+    16,
+    "HOLD"
+  ],
+  "original_rerank": [
+    16,
+    16,
+    "HUMAN_REVIEW"
+  ],
+  "simulated_disclosure": {
+    "correct": 15,
+    "decision": "HOLD",
+    "n": 16,
+    "outcomes": {
+      "answer": 9,
+      "unexpected": 1,
+      "withhold": 6
+    },
+    "reasons": [
+      "answered when required to withhold"
+    ]
+  }
+}

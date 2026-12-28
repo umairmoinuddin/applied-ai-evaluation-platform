@@ -4,6 +4,31 @@
 
 [Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](acceleration/run.py) · [Research capabilities](CAPABILITIES.md)
 
+## Why a passing regression suite can still block a release
+
+| Evidence | What to inspect |
+|---|---|
+| Source code | [Decision gate](decision.py) and [paired outcomes](paired.json) |
+| Reproducible experiment | [Run the comparison](evidence.py) and inspect its [recorded output](evidence.json). |
+| Baseline | On 12 additional questions, literal retrieval passed 6. Aliases and reranking each passed 9. |
+| Measured failure | All 16 original questions passed with aliases, but the same method missed 3 of 12 new questions. The reranker fixed none. |
+| Architectural decision | Keep the simpler retriever and require review of missed questions before expansion. A separate simulated disclosure blocks release even at 15/16. |
+| Deployment evidence | [Local startup test](test_evidence.py) and [GitHub Actions runs](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/actions/workflows/check.yml?query=branch%3Amain). No production deployment is claimed. |
+
+<details>
+<summary>Reproduce the result with Python 3.12 and the standard library</summary>
+
+```sh
+python evidence.py
+python -m unittest -v test_evidence
+```
+
+Recompute decisions from saved case outcomes. Run `python decision.py` with network access to rerun retrieval at the pinned revision. The [training lab](acceleration/README.md) has separate dependencies.
+
+The test copies only the listed source files and fixtures into a temporary directory, starts a separate Python process with site packages disabled and compares its output with the recorded JSON. The local check stages the decision engine and saved outcomes. It does not retrain a model or start the full monitoring stack.
+
+</details>
+
 ## Multi-agent concurrency with the OpenAI Agents SDK
 
 The [worker trace](acceleration/worker-trace.jsonl) records nine tool calls and three concurrent workers. **Agent tracing and observability** connect each task to a run ID, duration and outcome. The SDK dispatches scripted tools locally. A separate optional planner uses Llama 3.2.
@@ -14,10 +39,10 @@ The [worker trace](acceleration/worker-trace.jsonl) records nine tool calls and 
 
 | What to learn | Evidence to inspect |
 |---|---|
-| [Tool-calling evaluation](https://github.com/umairmoinuddin/snowflake-incident-investigator/tree/research/agent-evaluation) with read-only tools. [MCP and connector architecture](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/agent.py) | Two read-only tools supply the evidence for each diagnosis. |
-| [LLM-as-a-Judge](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/research_prompt.py) | Deterministic and model-based graders agreed on five cases out of six. The model rejected every case. |
-| [Human-in-the-loop evaluation](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/human_review.py) | Label each proposal before viewing grader decisions. |
-| [Prompt injection testing](https://github.com/umairmoinuddin/scoped-rag-eval/blob/research/agent-evaluation/test_prompt_injection.py) | Compare out-of-scope documents with visible passages containing instructions. |
+| [Tool-calling evaluation](https://github.com/umairmoinuddin/snowflake-incident-investigator) with read-only tools. [MCP and connector architecture](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/agent.py) | Two read-only tools supply the evidence for each diagnosis. |
+| [LLM-as-a-Judge](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/research_prompt.py) | Deterministic and model-based graders agreed on five cases out of six. The model rejected every case. |
+| [Human-in-the-loop evaluation](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/human_review.py) | Label each proposal before viewing grader decisions. |
+| [Prompt injection testing](https://github.com/umairmoinuddin/scoped-rag-eval/blob/main/test_prompt_injection.py) | Compare out-of-scope documents with visible passages containing instructions. |
 | [Reinforcement fine-tuning](acceleration/post_training.py) | Inspect reward, reference model and validation criteria for a small SQL classifier. |
 | [Mechanistic interpretability](acceleration/neural.py) | Compare individual head patches and random perturbations. |
 | [Constitutional DPO and sparse autoencoders](acceleration/POST_TRAINING.md) | Compare rule-derived preferences with a separate feature intervention study. |
@@ -32,7 +57,7 @@ The [worker trace](acceleration/worker-trace.jsonl) records nine tool calls and 
 
 [Inspect the methods](acceleration/README.md) · [Downloadable offline report](research-review.html) · [Check the reported counts](test_research.py)
 
-Run `python -m unittest test_research` to verify the recorded claims with the standard library. The training protocol uses PyTorch. All three studies use synthetic inputs.
+With Python 3.12, run `python -m unittest test_research` to verify the recorded claims with the standard library. The training protocol uses PyTorch. All three studies use synthetic inputs.
 
 ## Separate release review across five applications
 

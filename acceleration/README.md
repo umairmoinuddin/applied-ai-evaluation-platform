@@ -12,12 +12,12 @@ Run this lab separately from the pinned regression runner. It never changes that
 
 ## Multi-agent concurrency and agent tracing
 
-Each repository below uses the `research/agent-evaluation` branch. Run the following in a new empty directory to prepare all six projects.
+Run the following in a new empty directory to prepare all six projects.
 
 ```sh
 for repo in applied-ai-evaluation-platform governed-text-to-sql scoped-rag-eval livekit-customer-360 snowflake-incident-investigator model-release-review
 do
-  git clone --single-branch --branch research/agent-evaluation "https://github.com/umairmoinuddin/$repo.git"
+  git clone "https://github.com/umairmoinuddin/$repo.git"
 done
 cd applied-ai-evaluation-platform
 ```

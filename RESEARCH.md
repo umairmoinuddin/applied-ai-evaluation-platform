@@ -16,11 +16,11 @@ A tool-using agent can give the right answer after skipping a required check. I 
 
 | Study | Intervention | Observation | Engineering decision |
 |---|---|---|---|
-| [Incident routing](https://github.com/umairmoinuddin/snowflake-incident-investigator/tree/research/agent-evaluation) | Weight rewards by inverse class frequency | Upstream recall rose from 0/10 to 10/10 | Keep both evidence checks |
-| [SQL interpretation](https://github.com/umairmoinuddin/governed-text-to-sql/tree/research/agent-evaluation) | Clamp a sparse feature and patch attention heads | The score shifted but no net example switched to gross | Retain the semantic compiler |
-| [Retrieval](https://github.com/umairmoinuddin/scoped-rag-eval/tree/research/agent-evaluation) | Require eligible evidence after classification | Two ambiguous answers became abstentions | Preserve the deterministic filter |
-| [Voice routing](https://github.com/umairmoinuddin/livekit-customer-360/tree/research/agent-evaluation) | Compare learned routes with the application policy | Every seed missed the three scope cases | Keep account checks outside the model |
-| [Release review](https://github.com/umairmoinuddin/model-release-review/tree/research/agent-evaluation) | Evaluate blocked answers independently of accuracy | The model alone triggered a hold | Require human review after passing |
+| [Incident routing](https://github.com/umairmoinuddin/snowflake-incident-investigator) | Weight rewards by inverse class frequency | Upstream recall rose from 0/10 to 10/10 | Keep both evidence checks |
+| [SQL interpretation](https://github.com/umairmoinuddin/governed-text-to-sql) | Clamp a sparse feature and patch attention heads | The score shifted but no net example switched to gross | Retain the semantic compiler |
+| [Retrieval](https://github.com/umairmoinuddin/scoped-rag-eval) | Require eligible evidence after classification | Two ambiguous answers became abstentions | Preserve the deterministic filter |
+| [Voice routing](https://github.com/umairmoinuddin/livekit-customer-360) | Compare learned routes with the application policy | Every seed missed the three scope cases | Keep account checks outside the model |
+| [Release review](https://github.com/umairmoinuddin/model-release-review) | Evaluate blocked answers independently of accuracy | The model alone triggered a hold | Require human review after passing |
 
 ## Learning to use evidence
 

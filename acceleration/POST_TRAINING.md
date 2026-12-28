@@ -35,7 +35,7 @@ The [sparse autoencoder](neural.py) is a separate diagnostic. It selects four of
 
 ## Reproduction
 
-Check out the six research branches side by side. From the platform root, use Python 3.12 with the dependencies in [requirements.txt](requirements.txt).
+Clone the six repositories side by side. From the platform root, use Python 3.12 with the dependencies in [requirements.txt](requirements.txt).
 
 ```sh
 python ../governed-text-to-sql/research_cases.py | python acceleration/post_training.py --age-days 15 --approved-simulation
