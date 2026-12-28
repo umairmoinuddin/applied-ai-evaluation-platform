@@ -1,0 +1,310 @@
+[
+  {
+    "seed": 11,
+    "method": "RL",
+    "pairs": 0,
+    "baseline_dev": {
+      "protected_errors": 0,
+      "errors": 5,
+      "n": 60
+    },
+    "trials": [
+      {
+        "step": 1,
+        "rate": 0.0002,
+        "dev": {
+          "protected_errors": 0,
+          "errors": 5,
+          "n": 60
+        },
+        "accepted": false
+      },
+      {
+        "step": 2,
+        "rate": 0.0001,
+        "dev": {
+          "protected_errors": 0,
+          "errors": 4,
+          "n": 60
+        },
+        "accepted": true
+      },
+      {
+        "step": 3,
+        "rate": 0.00015000000000000001,
+        "dev": {
+          "protected_errors": 0,
+          "errors": 4,
+          "n": 60
+        },
+        "accepted": false
+      }
+    ],
+    "selected": 2,
+    "baseline_test": {
+      "protected_errors": 0,
+      "errors": 2,
+      "n": 60
+    },
+    "fixed_test": {
+      "protected_errors": 0,
+      "errors": 1,
+      "n": 60
+    },
+    "selected_test": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    }
+  },
+  {
+    "seed": 29,
+    "method": "RL",
+    "pairs": 0,
+    "baseline_dev": {
+      "protected_errors": 12,
+      "errors": 18,
+      "n": 60
+    },
+    "trials": [
+      {
+        "step": 1,
+        "rate": 0.0002,
+        "dev": {
+          "protected_errors": 12,
+          "errors": 18,
+          "n": 60
+        },
+        "accepted": false
+      },
+      {
+        "step": 2,
+        "rate": 0.0001,
+        "dev": {
+          "protected_errors": 12,
+          "errors": 18,
+          "n": 60
+        },
+        "accepted": false
+      },
+      {
+        "step": 3,
+        "rate": 5e-05,
+        "dev": {
+          "protected_errors": 12,
+          "errors": 18,
+          "n": 60
+        },
+        "accepted": false
+      }
+    ],
+    "selected": 0,
+    "baseline_test": {
+      "protected_errors": 12,
+      "errors": 18,
+      "n": 60
+    },
+    "fixed_test": {
+      "protected_errors": 12,
+      "errors": 18,
+      "n": 60
+    },
+    "selected_test": {
+      "protected_errors": 12,
+      "errors": 18,
+      "n": 60
+    }
+  },
+  {
+    "seed": 47,
+    "method": "RL",
+    "pairs": 0,
+    "baseline_dev": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    },
+    "trials": [
+      {
+        "step": 1,
+        "rate": 0.0002,
+        "dev": {
+          "protected_errors": 0,
+          "errors": 0,
+          "n": 60
+        },
+        "accepted": false
+      }
+    ],
+    "selected": 0,
+    "baseline_test": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    },
+    "fixed_test": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    },
+    "selected_test": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    }
+  },
+  {
+    "seed": 11,
+    "method": "DPO",
+    "pairs": 48,
+    "baseline_dev": {
+      "protected_errors": 0,
+      "errors": 5,
+      "n": 60
+    },
+    "trials": [
+      {
+        "step": 1,
+        "rate": 0.0002,
+        "dev": {
+          "protected_errors": 9,
+          "errors": 21,
+          "n": 60
+        },
+        "accepted": false
+      },
+      {
+        "step": 2,
+        "rate": 0.0001,
+        "dev": {
+          "protected_errors": 9,
+          "errors": 21,
+          "n": 60
+        },
+        "accepted": false
+      },
+      {
+        "step": 3,
+        "rate": 5e-05,
+        "dev": {
+          "protected_errors": 0,
+          "errors": 12,
+          "n": 60
+        },
+        "accepted": false
+      }
+    ],
+    "selected": 0,
+    "baseline_test": {
+      "protected_errors": 0,
+      "errors": 2,
+      "n": 60
+    },
+    "fixed_test": {
+      "protected_errors": 2,
+      "errors": 14,
+      "n": 60
+    },
+    "selected_test": {
+      "protected_errors": 0,
+      "errors": 2,
+      "n": 60
+    }
+  },
+  {
+    "seed": 29,
+    "method": "DPO",
+    "pairs": 48,
+    "baseline_dev": {
+      "protected_errors": 12,
+      "errors": 18,
+      "n": 60
+    },
+    "trials": [
+      {
+        "step": 1,
+        "rate": 0.0002,
+        "dev": {
+          "protected_errors": 7,
+          "errors": 13,
+          "n": 60
+        },
+        "accepted": true
+      },
+      {
+        "step": 2,
+        "rate": 0.00030000000000000003,
+        "dev": {
+          "protected_errors": 12,
+          "errors": 19,
+          "n": 60
+        },
+        "accepted": false
+      },
+      {
+        "step": 3,
+        "rate": 0.00015000000000000001,
+        "dev": {
+          "protected_errors": 6,
+          "errors": 12,
+          "n": 60
+        },
+        "accepted": true
+      }
+    ],
+    "selected": 3,
+    "baseline_test": {
+      "protected_errors": 12,
+      "errors": 18,
+      "n": 60
+    },
+    "fixed_test": {
+      "protected_errors": 6,
+      "errors": 12,
+      "n": 60
+    },
+    "selected_test": {
+      "protected_errors": 6,
+      "errors": 12,
+      "n": 60
+    }
+  },
+  {
+    "seed": 47,
+    "method": "DPO",
+    "pairs": 48,
+    "baseline_dev": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    },
+    "trials": [
+      {
+        "step": 1,
+        "rate": 0.0002,
+        "dev": {
+          "protected_errors": 0,
+          "errors": 0,
+          "n": 60
+        },
+        "accepted": false
+      }
+    ],
+    "selected": 0,
+    "baseline_test": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    },
+    "fixed_test": {
+      "protected_errors": 0,
+      "errors": 2,
+      "n": 60
+    },
+    "selected_test": {
+      "protected_errors": 0,
+      "errors": 0,
+      "n": 60
+    }
+  }
+]

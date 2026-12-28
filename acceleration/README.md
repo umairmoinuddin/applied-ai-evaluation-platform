@@ -10,6 +10,20 @@ Run this lab separately from the pinned regression runner. It never changes that
 | snowflake-incident-investigator | research_policy.py, research_prompt.py, research_replay.py | Learn two read actions and a route. Independently replay failures. |
 | model-release-review | research_gate.py | Apply the existing 16-case thresholds to labeled predictions. Eligibility advances only to review. |
 
+## Multi-agent concurrency and agent tracing
+
+Each repository below uses the `research/agent-evaluation` branch. Run the following in a new empty directory to prepare all six projects.
+
+```sh
+for repo in applied-ai-evaluation-platform governed-text-to-sql scoped-rag-eval livekit-customer-360 snowflake-incident-investigator model-release-review
+do
+  git clone --single-branch --branch research/agent-evaluation "https://github.com/umairmoinuddin/$repo.git"
+done
+cd applied-ai-evaluation-platform
+```
+
+Inspect the [worker trace](worker-trace.jsonl) to find three overlapping jobs. The JSON Lines file records only metadata. The [post-training study](POST_TRAINING.md) runs separately from this SDK workflow.
+
 ## Reproduction
 
 From the evaluation platform root, use Python 3.12 and a fresh environment. The parent must contain trusted working trees. The runner executes local Python from them. Base commit IDs describe the checkouts before applying the research files.

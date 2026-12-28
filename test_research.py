@@ -60,3 +60,36 @@ class ResearchEvidence(unittest.TestCase):
         for trial in self.results["livekit-customer-360"]["trials"]:
             misses = sum(a == "SCOPE" and b != a for a, b in trial["decisions"])
             self.assertEqual(misses, 3)
+
+
+class ResearchWorkflow(unittest.TestCase):
+    def test_concurrent_tools(self):
+        path = Path(__file__).with_name("acceleration") / "worker-trace.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        self.assertEqual(len({r["trace_id"] for r in rows}), 1)
+        self.assertEqual(len({r["span_id"] for r in rows}), 9)
+        self.assertTrue(all(r["status"] == "ok" for r in rows))
+        self.assertEqual(
+            max(
+                sum(b["start"] <= a["start"] < b["start"] + b["seconds"] for b in rows)
+                for a in rows
+            ),
+            3,
+        )
+
+    def test_development_selection(self):
+        path = Path(__file__).with_name("acceleration") / "post-training.json"
+        runs = json.loads(path.read_text())
+        self.assertEqual(len(runs), 6)
+        for run in runs:
+            scores = [run["baseline_dev"], *[t["dev"] for t in run["trials"]]]
+            self.assertLessEqual(len(scores), 4)
+            winner = min(
+                range(len(scores)),
+                key=lambda i: (scores[i]["protected_errors"], scores[i]["errors"]),
+            )
+            self.assertEqual(winner, run["selected"])
+            if winner == 0:
+                self.assertEqual(run["baseline_test"], run["selected_test"])
+            if run["method"] == "DPO":
+                self.assertEqual(run["pairs"], 48)

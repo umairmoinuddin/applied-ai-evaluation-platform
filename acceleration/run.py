@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import time
+import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -47,6 +48,9 @@ async def main(root, out, age_days, approved, history, local_plan=False):
             raise FileNotFoundError(repo)
         folders[repo] = folder
     events = []
+    out.mkdir(exist_ok=True, parents=True)
+    trace_id = uuid.uuid4().hex
+    trace_path = out / f"{trace_id}.jsonl"
     start = time.monotonic()
     slots = asyncio.Semaphore(3)
     # Fixed synthetic policy clock. The demo is not a service trust boundary.
@@ -58,31 +62,44 @@ async def main(root, out, age_days, approved, history, local_plan=False):
     async def worker(job, role, project, fn):
         @function_tool(failure_error_function=None)
         async def work(intent: str) -> str:
-            authorize(role, {"job": job, "intent": intent}, born, now, approved)
             async with slots:
                 t = time.monotonic()
-                result = await asyncio.to_thread(fn)
-                if job == "curate":
-                    result = sanitize(result)
-                if job == "fit" and (
-                    [r["seed"] for r in result] != design["seeds"]
-                    or any(
-                        r["correct"] != sum(a == b for a, b in r["decisions"])
-                        or r["n"] != len(r["decisions"])
-                        for r in result
-                    )
-                ):
-                    raise ValueError("Invalid trial output")
-                events.append(
-                    {
+                status = "error"
+                try:
+                    authorize(role, {"job": job, "intent": intent}, born, now, approved)
+                    result = await asyncio.to_thread(fn)
+                    if job == "curate":
+                        result = sanitize(result)
+                    if job == "fit" and (
+                        [r["seed"] for r in result] != design["seeds"]
+                        or any(
+                            r["correct"] != sum(a == b for a, b in r["decisions"])
+                            or r["n"] != len(r["decisions"])
+                            for r in result
+                        )
+                    ):
+                        raise ValueError("Invalid trial output")
+                    encoded = json.dumps(result, allow_nan=False)
+                    status = "ok"
+                    return encoded
+                except PermissionError:
+                    status = "denied"
+                    raise
+                finally:
+                    event = {
+                        "trace_id": trace_id,
+                        "span_id": uuid.uuid4().hex[:16],
                         "job": job,
+                        "role": role,
                         "project": project,
                         "category": category(job),
-                        "start": round(t - start, 3),
-                        "seconds": round(time.monotonic() - t, 3),
+                        "start": t - start,
+                        "seconds": time.monotonic() - t,
+                        "status": status,
                     }
-                )
-                return json.dumps(result, allow_nan=False)
+                    events.append(event)
+                    with trace_path.open("a") as stream:
+                        stream.write(json.dumps(event) + "\n")
 
         model = ScriptedModel(
             [[function_call("work", {"intent": job}, call_id="local-" + job)]]
@@ -176,6 +193,10 @@ async def main(root, out, age_days, approved, history, local_plan=False):
         INC: rl,
         "audit": review,
         "events": events,
+        "peak_workers": max(
+            sum(b["start"] <= a["start"] < b["start"] + b["seconds"] for b in events)
+            for a in events
+        ),
         "commit_tags": {k: commits(v) for k, v in folders.items()},
         "elapsed": round(time.monotonic() - start, 3),
         "long_runs": intervention(json.loads(history.read_text()) if history else []),

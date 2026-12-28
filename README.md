@@ -2,7 +2,25 @@
 
 **Can a model score 91% and still miss every upstream incident?** A learned routing policy passed 102 of 112 synthetic investigations. All ten failures involved stale source data. Reweighting rare outcomes recovered those ten cases across three training seeds.
 
-[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](acceleration/run.py)
+[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](acceleration/run.py) · [Research capabilities](CAPABILITIES.md)
+
+## Multi-agent concurrency with the OpenAI Agents SDK
+
+The [worker trace](acceleration/worker-trace.jsonl) records nine tool calls and three concurrent workers. **Agent tracing and observability** connect each task to a run ID, duration and outcome. The SDK dispatches scripted tools locally. A separate optional planner uses Llama 3.2.
+
+**Autonomous AI research loops** can keep a previous checkpoint when validation gets worse. In the [post-training study](acceleration/POST_TRAINING.md), that choice avoided 12 additional SQL mistakes in one run. **Recursive self-improvement safeguards** are simulated through a training embargo, an approval check and an allowlist.
+
+## Evaluation and research examples
+
+| What to learn | Evidence to inspect |
+|---|---|
+| [Tool-calling evaluation](https://github.com/umairmoinuddin/snowflake-incident-investigator/tree/research/agent-evaluation) with read-only tools. [MCP and connector architecture](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/agent.py) | Two read-only tools supply the evidence for each diagnosis. |
+| [LLM-as-a-Judge](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/research_prompt.py) | Deterministic and model-based graders agreed on five cases out of six. The model rejected every case. |
+| [Human-in-the-loop evaluation](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/human_review.py) | Label each proposal before viewing grader decisions. |
+| [Prompt injection testing](https://github.com/umairmoinuddin/scoped-rag-eval/blob/research/agent-evaluation/test_prompt_injection.py) | Compare out-of-scope documents with visible passages containing instructions. |
+| [Reinforcement fine-tuning](acceleration/post_training.py) | Inspect reward, reference model and validation criteria for a small SQL classifier. |
+| [Mechanistic interpretability](acceleration/neural.py) | Compare individual head patches and random perturbations. |
+| [Constitutional DPO and sparse autoencoders](acceleration/POST_TRAINING.md) | Compare rule-derived preferences with a separate feature intervention study. |
 
 ## What changed after each intervention?
 
