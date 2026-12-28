@@ -4,6 +4,12 @@
 
 [![Paired results for three retrieval strategies on 12 challenge questions](challenge.png)](paired.json)
 
+## How SCALED guides the release review
+
+[![SCALED evaluation flow. Domain aliases passed 16 original cases, then missed 3 of 12 challenge cases. The 75% result falls below the 90% release threshold.](scaled-evaluation.gif)](paired.json)
+
+I use [SCALED](https://github.com/umairmoinuddin/scaled-genai-architect) to decide what evidence a reviewer needs. The offline run can expose a missed answer or a disclosure. Measuring live response time still requires a separate test because these traces include checkout time.
+
 ## The release decision
 
 I kept the [retrieval revision](https://github.com/umairmoinuddin/scoped-rag-eval/tree/8bfb135295daa2f1fbb9e4e418dc671d8aab5aab) fixed and compared three strategies on identical inputs. Each colored column represents one request. The [challenge set](challenge.json) was written after seeing the original examples and before running this comparison. These are small, synthetic developer tests. They cannot establish a population accuracy rate.
