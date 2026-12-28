@@ -1,5 +1,7 @@
 # AI Research and Evaluation Framework for Tool-Using Agents
 
+[![More workers, same 28 of 100 verified. One worker 232–244 ms, Three workers 702–708 ms. Use one worker here. Three increased latency with no gain in accuracy.](story.png)](FIELD.md)
+
 **[Run the neural routing lab in your browser](https://umairmoinuddin.github.io/applied-ai-evaluation-platform/)** · Simulate a tool timeout, then retry the same incident. The model runs locally without a key.
 
 **[Live inference and concurrency study](FIELD.md)** · [Browser demo source](docs/index.html) · [400 local Llama requests](expanded.json)
