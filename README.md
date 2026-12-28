@@ -10,6 +10,14 @@
 
 [Research design and findings](RESEARCH.md) · [112 incident results](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/evidence.json) · [Training runs](research-results.json) · [Experiment code](acceleration/run.py) · [Research capabilities](CAPABILITIES.md)
 
+## My engineering decisions
+
+- **I designed** a paired benchmark to decide whether more workers would help a local incident router. Each run used the same 100 synthetic incidents.
+- **I implemented** the [benchmark runner](live.py) and [pairing checks](test_live.py) to compare verified routes, latency and token use across four runs.
+- **AI assistance** helped me build this platform and explain the [benchmark results](FIELD.md). The routing rule supplied the reference answers.
+- **What failed** — Three workers raised p95 latency from 232–244 ms to 702–708 ms. Both settings verified just 28 of 100 routes per run.
+- **Before production** I’d keep the rule-based verifier and measure queue time, provider cost per verified route and missed incidents by category under realistic load.
+
 ## Why a passing regression suite can still block a release
 
 | Evidence | What to inspect |
