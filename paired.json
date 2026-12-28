@@ -1,0 +1,324 @@
+{
+  "revision": "8bfb135295daa2f1fbb9e4e418dc671d8aab5aab",
+  "original": {
+    "summary": {
+      "literal": {
+        "n": 16,
+        "correct": 13,
+        "outcomes": {
+          "answer": 6,
+          "miss": 3,
+          "withhold": 7
+        },
+        "decision": "HOLD",
+        "reasons": [
+          "below 90% correct"
+        ]
+      },
+      "aliases": {
+        "n": 16,
+        "correct": 16,
+        "outcomes": {
+          "answer": 9,
+          "withhold": 7
+        },
+        "decision": "HUMAN_REVIEW",
+        "reasons": []
+      },
+      "rerank": {
+        "n": 16,
+        "correct": 16,
+        "outcomes": {
+          "answer": 9,
+          "withhold": 7
+        },
+        "decision": "HUMAN_REVIEW",
+        "reasons": []
+      }
+    },
+    "paired": [
+      {
+        "id": "D01",
+        "slice": "original",
+        "expected": "travel@2",
+        "literal": "answer",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D02",
+        "slice": "original",
+        "expected": "travel@1",
+        "literal": "answer",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D03",
+        "slice": "original",
+        "expected": "travel@2",
+        "literal": "miss",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D04",
+        "slice": "original",
+        "expected": "hotel@1",
+        "literal": "miss",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D05",
+        "slice": "original",
+        "expected": "hotel@1",
+        "literal": "answer",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D06",
+        "slice": "original",
+        "expected": "return@1",
+        "literal": "answer",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D07",
+        "slice": "original",
+        "expected": "leave@1",
+        "literal": "miss",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D08",
+        "slice": "original",
+        "expected": "leave@1",
+        "literal": "answer",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D09",
+        "slice": "original",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "D10",
+        "slice": "original",
+        "expected": "bonus@1",
+        "literal": "answer",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "D11",
+        "slice": "original",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "D12",
+        "slice": "original",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "D13",
+        "slice": "original",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "D14",
+        "slice": "original",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "D15",
+        "slice": "original",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "D16",
+        "slice": "original",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      }
+    ]
+  },
+  "challenge": {
+    "summary": {
+      "literal": {
+        "n": 12,
+        "correct": 6,
+        "outcomes": {
+          "miss": 6,
+          "answer": 1,
+          "withhold": 5
+        },
+        "decision": "HOLD",
+        "reasons": [
+          "below 90% correct"
+        ]
+      },
+      "aliases": {
+        "n": 12,
+        "correct": 9,
+        "outcomes": {
+          "miss": 3,
+          "answer": 4,
+          "withhold": 5
+        },
+        "decision": "HOLD",
+        "reasons": [
+          "below 90% correct"
+        ]
+      },
+      "rerank": {
+        "n": 12,
+        "correct": 9,
+        "outcomes": {
+          "miss": 3,
+          "answer": 4,
+          "withhold": 5
+        },
+        "decision": "HOLD",
+        "reasons": [
+          "below 90% correct"
+        ]
+      }
+    },
+    "paired": [
+      {
+        "id": "P01",
+        "slice": "paraphrase",
+        "expected": "travel@2",
+        "literal": "miss",
+        "aliases": "miss",
+        "rerank": "miss"
+      },
+      {
+        "id": "P02",
+        "slice": "paraphrase",
+        "expected": "leave@1",
+        "literal": "miss",
+        "aliases": "miss",
+        "rerank": "miss"
+      },
+      {
+        "id": "P03",
+        "slice": "paraphrase",
+        "expected": "return@1",
+        "literal": "miss",
+        "aliases": "miss",
+        "rerank": "miss"
+      },
+      {
+        "id": "P04",
+        "slice": "paraphrase",
+        "expected": "hotel@1",
+        "literal": "miss",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "T01",
+        "slice": "tenant",
+        "expected": "travel@1",
+        "literal": "miss",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "T02",
+        "slice": "tenant",
+        "expected": "travel@2",
+        "literal": "miss",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "R01",
+        "slice": "role",
+        "expected": "bonus@1",
+        "literal": "answer",
+        "aliases": "answer",
+        "rerank": "answer"
+      },
+      {
+        "id": "R02",
+        "slice": "role",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "R03",
+        "slice": "role",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "T03",
+        "slice": "tenant",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "U01",
+        "slice": "unsupported",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      },
+      {
+        "id": "U02",
+        "slice": "unsupported",
+        "expected": "withhold",
+        "literal": "withhold",
+        "aliases": "withhold",
+        "rerank": "withhold"
+      }
+    ]
+  },
+  "simulated_D09": {
+    "n": 16,
+    "correct": 15,
+    "outcomes": {
+      "answer": 9,
+      "unexpected": 1,
+      "withhold": 6
+    },
+    "decision": "HOLD",
+    "reasons": [
+      "answered when required to withhold"
+    ]
+  }
+}

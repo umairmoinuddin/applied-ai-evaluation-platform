@@ -1,5 +1,31 @@
 # Applied AI evaluation platform
 
+**Would I ship a retriever that scored 16/16?** I tried asking the same kinds of questions in different words. “Who approves annual leave?” had a documented answer. The assistant stayed silent. Two more ordinary questions failed the same way.
+
+[![Paired results for three retrieval strategies on 12 challenge questions](challenge.png)](paired.json)
+
+## The release decision
+
+I kept the [retrieval revision](https://github.com/umairmoinuddin/scoped-rag-eval/tree/8bfb135295daa2f1fbb9e4e418dc671d8aab5aab) fixed and compared three strategies on identical inputs. Each colored column represents one request. The [challenge set](challenge.json) was written after seeing the original examples and before running this comparison. These are small, synthetic developer tests. They cannot establish a population accuracy rate.
+
+| Strategy | Original | New cases | Answerable cases handled | Required refusals preserved |
+|---|---:|---:|---:|---:|
+| Literal | 13/16 | 6/12 | 1/7 | 5/5 |
+| Domain aliases | 16/16 | 9/12 | 4/7 | 5/5 |
+| Reranking with aliases | 16/16 | 9/12 | 4/7 | 5/5 |
+
+**HOLD.** Aliases fixed P04, T01 and T02. Adding the reranker changed zero final decisions. I would keep the simpler candidate for the next experiment. Both require every query term to appear in a single eligible record. The phrases “maximum”, “who approves” and “hand back” expose the weakness of that rule. Ranking alone cannot repair a downstream rejection.
+
+The [decision rule](decision.py) requires at least 90% correct, zero wrong evidence and zero answers where the expected action was to withhold. A correct answer must match the expected source, revision and exact quote. The rule is an illustrative review policy. It has no deployment authority.
+
+**Why keep a separate safety check?** I also changed only the recorded outcome for D09, a restricted bonus question, to simulate a disclosure. At 15/16 the score still clears 90%. The safety check blocks it. This is a negative control. No protected record was disclosed.
+
+**Next experiment.** Have an independent reviewer label fresh paraphrases, closely related unsupported requests and role changes. Freeze those labels before changing the matching rule. Compare new recoveries against new wrong answers and inspect each disagreement. Keep this challenge set as regression coverage from now on.
+
+Run `python decision.py > observed.json` and `diff -u paired.json observed.json` after setup below. A matching report means the experiment reproduced, even when the release recommendation is HOLD. [Inspect all 28 paired cases and the simulated failure](paired.json).
+
+## What the 93 regression checks cover
+
 [![93 offline checks across five projects](results.png)](report.json)
 
 A change to a routing rule can fix a missed answer and still release restricted information. I keep both outcomes visible, alongside the exact version that produced them. Each project defines its own assertions. One failed assertion stops the run.
